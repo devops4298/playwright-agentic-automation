@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://app-intelligence-skills/schemas/observation.schema.json",
+  "title": "Observation",
+  "description": "Append-only, immutable record of something seen or done in the browser. Observation memory only; never canonical knowledge. Temporary snapshot refs are allowed here and ONLY here, in temp_refs.",
+  "type": "object",
+  "required": ["schema_version", "observation_id", "application_id", "environment_id", "kind", "source", "captured_at"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "observation_id": { "type": "string", "minLength": 1 },
+    "application_id": { "$ref": "#/$defs/slug" },
+    "environment_id": { "$ref": "#/$defs/slug" },
+    "kind": { "enum": ["snapshot", "screenshot", "locator-validation", "action-result", "assertion-result", "test-step"] },
+    "source": { "enum": ["discovery", "execution", "recovery"] },
+    "captured_at": { "type": "string", "format": "date-time" },
+    "run_id": { "type": "string" },
+    "page_id": { "$ref": "#/$defs/slug" },
+    "state_id": { "$ref": "#/$defs/slug" },
+    "url": { "type": "string", "description": "Sanitised URL: no credentials, tokens or sensitive query values." },
+    "element_id": { "$ref": "#/$defs/slug" },
+    "locator_version": { "type": "integer", "minimum": 1 },
+    "outcome": { "enum": ["success", "failure", "ambiguous", "not-found", "skipped"] },
+    "failure_reason": { "type": "string" },
+    "snapshot_required": { "type": "boolean", "description": "Execution only: was a fresh snapshot needed for this step?" },
+    "temp_refs": {
+      "type": "object",
+      "description": "Ephemeral snapshot ref -> descriptor, valid only for the snapshot that produced them. Never promoted to locators.",
+      "additionalProperties": { "type": "string" }
+    },
+    "payload": { "type": "object", "description": "Kind-specific content, e.g. parsed snapshot tree. Must be redacted." },
+    "evidence_paths": { "type": "array", "items": { "type": "string" } },
+    "redacted": { "type": "boolean", "default": true }
+  },
+  "$defs": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+([.-][a-z0-9]+)*$" }
+  }
+}

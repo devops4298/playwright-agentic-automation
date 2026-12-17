@@ -1,0 +1,1 @@
+{"schema_version":"1.0","observation_id":"obs-0001","application_id":"todomvc","environment_id":"demo","kind":"snapshot","source":"discovery","captured_at":"2026-12-17T10:00:00Z","page_id":"todo-list","state_id":"todo-list-default","url":"https://demo.playwright.dev/todomvc/","temp_refs":{"e5":"textbox 'What needs to be done?'"},"payload":{},"redacted":true}

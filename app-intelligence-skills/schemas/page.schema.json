@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://app-intelligence-skills/schemas/page.schema.json",
+  "title": "Page",
+  "description": "A page with its UI states and components. Canonical (operational) knowledge, not raw observation.",
+  "type": "object",
+  "required": ["schema_version", "application_id", "page_id", "name", "route_pattern", "states"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "application_id": { "$ref": "#/$defs/slug" },
+    "page_id": { "$ref": "#/$defs/slug" },
+    "name": { "type": "string", "minLength": 1 },
+    "route_pattern": { "type": "string", "description": "URL path pattern, e.g. /claims/{id}. No host, no query secrets." },
+    "states": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["state_id", "name", "kind", "signature"],
+        "additionalProperties": false,
+        "properties": {
+          "state_id": { "$ref": "#/$defs/slug" },
+          "name": { "type": "string" },
+          "kind": { "enum": ["default", "dialog", "tab", "edit", "validation", "loading", "empty", "error", "other"] },
+          "signature": {
+            "type": "object",
+            "description": "Cheap, snapshot-free checks used to establish the current state.",
+            "required": ["signature_elements"],
+            "additionalProperties": false,
+            "properties": {
+              "url_pattern": { "type": "string" },
+              "title_pattern": { "type": "string" },
+              "signature_elements": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "$ref": "#/$defs/slug" },
+                "description": "element_ids that must be visible in this state."
+              }
+            }
+          },
+          "entered_from": {
+            "type": "array",
+            "items": { "type": "object", "required": ["from_state_id", "action"], "additionalProperties": false,
+              "properties": { "from_state_id": { "$ref": "#/$defs/slug" }, "action": { "type": "string" } } }
+          }
+        }
+      }
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["component_id", "name"],
+        "additionalProperties": false,
+        "properties": {
+          "component_id": { "$ref": "#/$defs/slug" },
+          "name": { "type": "string" },
+          "kind": { "enum": ["form", "table", "navigation", "menu", "toolbar", "dialog", "tabs", "list", "section", "other"] },
+          "role": { "type": "string", "description": "ARIA role of the container, e.g. form, navigation, dialog." },
+          "accessible_name": { "type": "string" },
+          "parent_component_id": { "$ref": "#/$defs/slug" }
+        }
+      }
+    },
+    "version": { "type": "integer", "minimum": 1 }
+  },
+  "$defs": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+([.-][a-z0-9]+)*$" }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://app-intelligence-skills/schemas/application.schema.json",
+  "title": "Application",
+  "description": "Root of the knowledge hierarchy: Application -> Environment -> Page -> State -> Component -> Element -> Locator Version.",
+  "type": "object",
+  "required": ["application_id", "name", "environments", "schema_version"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "application_id": { "$ref": "#/$defs/slug" },
+    "name": { "type": "string", "minLength": 1 },
+    "description": { "type": "string" },
+    "environments": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["environment_id", "name", "base_url"],
+        "additionalProperties": false,
+        "properties": {
+          "environment_id": { "$ref": "#/$defs/slug" },
+          "name": { "type": "string" },
+          "base_url": { "type": "string", "format": "uri" },
+          "app_version": { "type": "string", "description": "Observed application version/build, if known." }
+        }
+      }
+    },
+    "created_at": { "type": "string", "format": "date-time" },
+    "knowledge_version": { "type": "integer", "minimum": 1 }
+  },
+  "$defs": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+([.-][a-z0-9]+)*$" }
+  }
+}

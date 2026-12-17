@@ -1,0 +1,1 @@
+{"schema_version":"1.0","application_id":"todomvc","name":"TodoMVC (React)","environments":[{"environment_id":"demo","name":"Public demo","base_url":"https://demo.playwright.dev/todomvc"}],"knowledge_version":1}

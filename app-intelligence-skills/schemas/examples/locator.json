@@ -1,0 +1,1 @@
+{"schema_version":"1.0","element_id":"todo.new-todo-input","version":1,"strategy":"role-name","recipe":{"role":"textbox","name":"What needs to be done?","name_match":"exact"},"status":"validated","validation":{"match_count":1,"visible":true,"enabled":true,"last_validated_at":"2026-12-17T10:00:00Z"},"created_by":"discovery"}

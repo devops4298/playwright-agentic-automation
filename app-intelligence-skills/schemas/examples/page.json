@@ -1,0 +1,3 @@
+{"schema_version":"1.0","application_id":"todomvc","page_id":"todo-list","name":"Todo List","route_pattern":"/",
+ "states":[{"state_id":"todo-list-default","name":"Default","kind":"default","signature":{"url_pattern":"/todomvc/","signature_elements":["todo.new-todo-input"]}}],
+ "components":[{"component_id":"new-todo","name":"New Todo","kind":"form","role":"banner"}],"version":1}

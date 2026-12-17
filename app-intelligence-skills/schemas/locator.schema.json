@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://app-intelligence-skills/schemas/locator.schema.json",
+  "title": "Locator Version",
+  "description": "A versioned, durable locator recipe for one element. Snapshot refs (e5, ref=...) are forbidden here by construction.",
+  "type": "object",
+  "required": ["schema_version", "element_id", "version", "strategy", "recipe", "status"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "element_id": { "$ref": "#/$defs/slug" },
+    "version": { "type": "integer", "minimum": 1 },
+    "strategy": { "enum": ["role-name", "label", "test-id", "placeholder", "text", "scoped-chain", "css", "xpath"],
+                  "description": "Ordered by durability preference; css/xpath are last resort." },
+    "recipe": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "role": { "type": "string" },
+        "name": { "type": "string" },
+        "name_match": { "enum": ["exact", "substring", "regex"], "default": "exact" },
+        "label": { "type": "string" },
+        "test_id": { "type": "string" },
+        "placeholder": { "type": "string" },
+        "text": { "type": "string" },
+        "css": { "type": "string" },
+        "xpath": { "type": "string" },
+        "nth": { "type": "integer", "minimum": 0, "description": "Only with documented justification; fragile." },
+        "scope": {
+          "type": "array",
+          "description": "Ancestor chain, outermost first, narrowing the search to the component context.",
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "properties": { "role": { "type": "string" }, "name": { "type": "string" }, "test_id": { "type": "string" } }
+          }
+        }
+      },
+      "not": { "anyOf": [ { "required": ["ref"] }, { "required": ["coordinates"] } ] }
+    },
+    "applies_to_states": { "type": "array", "items": { "$ref": "#/$defs/slug" } },
+    "status": { "enum": ["candidate", "validated", "stale", "ambiguous", "failed", "deprecated"] },
+    "validation": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "last_validated_at": { "type": "string", "format": "date-time" },
+        "match_count": { "type": "integer", "minimum": 0, "description": "Must be 1 for status=validated." },
+        "visible": { "type": "boolean" },
+        "enabled": { "type": "boolean" }
+      }
+    },
+    "stats": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "success_count": { "type": "integer", "minimum": 0 },
+        "failure_count": { "type": "integer", "minimum": 0 },
+        "last_success_at": { "type": "string", "format": "date-time" },
+        "last_failure_at": { "type": "string", "format": "date-time" },
+        "last_failure_reason": { "type": "string" }
+      }
+    },
+    "supersedes_version": { "type": "integer", "minimum": 1 },
+    "created_by": { "enum": ["discovery", "execution-recovery", "dreaming", "manual"] },
+    "evidence_observation_ids": { "type": "array", "items": { "type": "string" } },
+    "created_at": { "type": "string", "format": "date-time" }
+  },
+  "allOf": [
+    { "if": { "properties": { "status": { "const": "validated" } } },
+      "then": { "required": ["validation"], "properties": { "validation": { "required": ["match_count"], "properties": { "match_count": { "const": 1 } } } } } }
+  ],
+  "$defs": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+([.-][a-z0-9]+)*$" }
+  }
+}
