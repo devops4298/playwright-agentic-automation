@@ -4,44 +4,149 @@
   "title": "Element",
   "description": "A logical UI element with a stable identity. Locators are separate versioned entities (locator.schema.json).",
   "type": "object",
-  "required": ["schema_version", "application_id", "element_id", "page_id", "component_id", "name", "role", "status"],
+  "required": [
+    "schema_version",
+    "application_id",
+    "element_id",
+    "page_id",
+    "component_id",
+    "name",
+    "role",
+    "status"
+  ],
   "additionalProperties": false,
   "properties": {
-    "schema_version": { "type": "string", "const": "1.0" },
-    "application_id": { "$ref": "#/$defs/slug" },
-    "element_id": { "$ref": "#/$defs/slug", "description": "Stable identity, e.g. claim.submit-button. Never derived from a snapshot ref." },
-    "page_id": { "$ref": "#/$defs/slug" },
-    "state_ids": { "type": "array", "items": { "$ref": "#/$defs/slug" } },
-    "component_id": { "$ref": "#/$defs/slug" },
-    "name": { "type": "string", "minLength": 1, "description": "Human-readable business name, e.g. Submit Claim Button." },
-    "role": { "type": "string", "description": "ARIA role: button, textbox, combobox, link, ..." },
-    "accessible_name": { "type": "string" },
-    "aliases": { "type": "array", "items": { "type": "string" }, "description": "Previous accessible names / business synonyms." },
-    "active_locator_version": { "type": "integer", "minimum": 1 },
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "application_id": {
+      "$ref": "#/$defs/slug"
+    },
+    "element_id": {
+      "$ref": "#/$defs/slug",
+      "description": "Stable identity, e.g. claim.submit-button. Never derived from a snapshot ref."
+    },
+    "page_id": {
+      "$ref": "#/$defs/slug"
+    },
+    "state_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/slug"
+      }
+    },
+    "component_id": {
+      "$ref": "#/$defs/slug"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human-readable business name, e.g. Submit Claim Button."
+    },
+    "role": {
+      "type": "string",
+      "description": "ARIA role: button, textbox, combobox, link, ..."
+    },
+    "accessible_name": {
+      "type": "string"
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Previous accessible names / business synonyms."
+    },
+    "active_locator_version": {
+      "type": "integer",
+      "minimum": 1
+    },
     "relationships": {
       "type": "array",
       "items": {
-        "type": "object", "required": ["type", "target_element_id"], "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "type",
+          "target_element_id"
+        ],
+        "additionalProperties": false,
         "properties": {
-          "type": { "enum": ["labelled-by", "controls", "contained-in", "precedes", "enables", "navigates-to"] },
-          "target_element_id": { "$ref": "#/$defs/slug" }
+          "type": {
+            "enum": [
+              "labelled-by",
+              "controls",
+              "contained-in",
+              "precedes",
+              "enables",
+              "navigates-to"
+            ]
+          },
+          "target_element_id": {
+            "$ref": "#/$defs/slug"
+          }
         }
       }
     },
-    "status": { "enum": ["active", "missing", "deprecated", "merged"] },
-    "merged_into": { "$ref": "#/$defs/slug" },
+    "status": {
+      "enum": [
+        "active",
+        "missing",
+        "deprecated",
+        "merged"
+      ]
+    },
+    "merged_into": {
+      "$ref": "#/$defs/slug"
+    },
     "stats": {
-      "type": "object", "additionalProperties": false,
+      "type": "object",
+      "additionalProperties": false,
       "properties": {
-        "success_count": { "type": "integer", "minimum": 0 },
-        "failure_count": { "type": "integer", "minimum": 0 },
-        "last_seen_at": { "type": "string", "format": "date-time" }
+        "success_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "failure_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "last_seen_at": {
+          "type": "string",
+          "format": "date-time"
+        }
       }
     },
-    "observation_refs": { "type": "array", "items": { "type": "string" } },
-    "version": { "type": "integer", "minimum": 1 }
+    "observation_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "repeating": {
+      "type": "boolean",
+      "description": "One logical element that appears N times (e.g. a control in each table row). Callers must scope to an instance."
+    },
+    "review_flags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Unresolved identity concerns, e.g. id-collision, dynamic-name. Cleared only by review."
+    },
+    "identity_key": {
+      "type": "string",
+      "description": "Deterministic page|role|name|component key used to re-find this identity across observations."
+    }
   },
   "$defs": {
-    "slug": { "type": "string", "pattern": "^[a-z0-9]+([.-][a-z0-9]+)*$" }
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+([.-][a-z0-9]+)*$"
+    }
   }
 }

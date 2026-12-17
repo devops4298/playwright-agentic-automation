@@ -25,3 +25,7 @@ Phase 1 (foundation) done; Playwright MCP verified live (see `integrations/playw
 uv venv --python 3.11 && uv pip install jsonschema pytest
 .venv/bin/python -m pytest
 ```
+
+## Runtime CLI
+
+`bin/aik` is the deterministic CLI that agents call (parse snapshots, assign identities, store/lookup knowledge). Knowledge is written to `knowledge/` (git-ignored). Example: `bin/aik --db knowledge/app.db lookup --app todomvc --element-id todo.all-link`.

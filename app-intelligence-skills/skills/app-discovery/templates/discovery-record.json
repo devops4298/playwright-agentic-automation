@@ -1,0 +1,24 @@
+{
+  "_comment": "Plan and outcome of one discovery run. Fill 'journeys' before starting (user-approved); fill 'result' afterwards.",
+  "application_id": "<application-id>",
+  "environment_id": "<environment-id>",
+  "run_id": "<run-id>",
+  "approved_by": "<user>",
+  "journeys": [
+    {
+      "journey_id": "<journey-id>",
+      "description": "<what this journey reaches>",
+      "safety_class": "read | write-reversible",
+      "steps": [
+        { "action": "navigate | click | open-dialog | switch-tab", "target": "<business description>", "expect_state_id": "<state-id>" }
+      ],
+      "result": {
+        "status": "completed | blocked | partial",
+        "blocked_reason": null,
+        "states_ingested": ["<state-id>"],
+        "elements": { "validated": 0, "ambiguous": 0, "failed": 0, "needs_review": 0 },
+        "notes": ""
+      }
+    }
+  ]
+}

@@ -10,3 +10,4 @@ dev = ["pytest>=8"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["runtime/snapshot-parser", "runtime/identity-resolver", "runtime/knowledge-client"]

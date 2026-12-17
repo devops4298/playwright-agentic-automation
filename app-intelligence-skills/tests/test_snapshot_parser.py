@@ -1,65 +1,59 @@
-import importlib.util
-import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-SP = ROOT / "runtime/snapshot-parser"
-spec = importlib.util.spec_from_file_location("snapshot_parser", SP / "snapshot_parser.py")
-sp = importlib.util.module_from_spec(spec)
-sys.modules["snapshot_parser"] = sp
-spec.loader.exec_module(sp)
+from snapshot_parser import extract_candidates, parse_snapshot
 
-EMPTY = SP / "fixtures/todomvc-empty.snapshot.yml"
-FULL = SP / "fixtures/todomvc-one-completed.snapshot.yml"
+FIX = Path(__file__).parent / "fixtures" / "snapshots"
 
 
-def by(els, role, name):
-    return [e for e in els if e["role"] == role and e["name"] == name]
+def load(name):
+    return parse_snapshot((FIX / name).read_text())
 
 
-def test_empty_page_elements():
-    els = sp.elements(sp.parse_file(EMPTY))
-    tb = by(els, "textbox", "What needs to be done?")
-    assert len(tb) == 1 and tb[0]["role_name_count"] == 1
-    assert [e["name"] for e in els if e["role"] == "link"] == [
-        "real TodoMVC app.", "Remo H. Jansen", "TodoMVC"]
+def test_parses_all_fixtures():
+    for f in FIX.glob("*.yml"):
+        assert parse_snapshot(f.read_text()).children
 
 
-def test_state_flags_and_glyph_names():
-    els = sp.elements(sp.parse_file(FULL))
-    toggle = by(els, "checkbox", "Toggle Todo")[0]
-    assert toggle["state"] == {"checked": True}
-    assert by(els, "checkbox", "❯Mark all as complete")
-
-
-def test_url_props_and_context_collapse():
-    els = sp.elements(sp.parse_file(FULL))
-    active = by(els, "link", "Active")[0]
-    assert active["href"] == "/todomvc/#/active"
-    assert "generic" not in " ".join(active["context"])
-    assert active["context"][-1] == "listitem" and "list" in active["context"]
-    assert by(els, "button", "Delete")[0]["context"][-2:] == ["list", "listitem"]
-
-
-def test_inline_text_and_heading_level():
-    root = sp.parse_file(FULL)
+def test_node_fields_and_temp_ref():
+    root = load("todomvc-empty.yml")
+    tb = next(n for n in root.walk() if n.role == "textbox")
+    assert tb.name == "What needs to be done?"
+    assert tb.ref and tb.ref.startswith("e")
     h = next(n for n in root.walk() if n.role == "heading")
-    assert h.name == "todos" and h.attrs["level"] == "1"
+    assert h.attrs["level"] == "1"
+
+
+def test_link_url_property_and_flags():
+    root = load("todomvc-empty.yml")
+    link = next(n for n in root.walk() if n.role == "link" and n.name == "TodoMVC")
+    assert link.props["/url"].startswith("http")
+    assert link.attrs.get("cursor") == "pointer"
+
+
+def test_inline_text_and_quoted_values():
+    root = load("todomvc-two-items.yml")
     strong = next(n for n in root.walk() if n.role == "strong")
-    assert strong.text == "0"
-    assert next(n for n in root.walk() if n.role == "button" and n.name == "Delete").text == "×"
+    assert strong.text == "2"
+    p = next(n for n in root.walk() if n.role == "paragraph")
+    assert p.text == "Double-click to edit a todo"
 
 
-def test_refs_never_leak_into_dict_tree():
-    root = sp.parse_file(FULL)
-    assert "ref" not in str(root.to_dict())
-    assert all(e["ref"] for e in sp.elements(root))
-    assert all("ref" not in e["locator_hint"] for e in sp.elements(root))
+def test_candidates_have_component_context():
+    cands = extract_candidates(load("todomvc-two-items.yml"))
+    toggles = [c for c in cands if c.name == "Toggle Todo"]
+    assert len(toggles) == 2
+    assert toggles[0].component == ("list", None)   # rows are scope, not component
+    assert [x["role"] for x in toggles[0].scope] == ["list", "listitem"]
+    clear = [c for c in cands if c.name == "All"][0]
+    assert clear.component[0] == "list"
 
 
-def test_escaped_names_and_bad_input():
-    n = sp.parse('- button "Say \\"hi\\"" [ref=e1]').children[0]
-    assert n.name == 'Say "hi"' and n.ref == "e1"
+def test_escaped_quotes_in_names():
+    root = parse_snapshot('- button "Say \\"hi\\"" [ref=e1]\n')
+    assert root.children[0].name == 'Say "hi"'
+
+
+def test_bad_line_raises():
     import pytest
     with pytest.raises(ValueError):
-        sp.parse("garbage")
+        parse_snapshot("this is not a snapshot\n")
