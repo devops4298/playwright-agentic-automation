@@ -1,0 +1,3 @@
+{ "name": "aik-live-evals", "private": true, "type": "module",
+  "description": "Live lifecycle eval: plays the agent's role against Playwright MCP with the real aik CLI.",
+  "dependencies": { "@modelcontextprotocol/sdk": "^1.0.0" } }

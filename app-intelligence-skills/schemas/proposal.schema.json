@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://app-intelligence-skills/schemas/proposal.schema.json",
+  "title": "Knowledge Proposal",
+  "description": "An evidence-backed, reviewable change to operational knowledge produced by Dreaming. Never applied silently.",
+  "type": "object",
+  "required": ["schema_version", "proposal_id", "application_id", "type", "status", "element_id", "confidence", "summary", "evidence", "change", "created_at"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "proposal_id": { "type": "string" },
+    "application_id": { "type": "string" },
+    "type": { "enum": ["locator-update", "alias-update", "mark-missing", "merge-duplicates", "stale-locator"] },
+    "status": { "enum": ["pending", "applied", "rejected", "rolled-back"] },
+    "element_id": { "type": "string" },
+    "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+    "auto_apply_eligible": { "type": "boolean", "description": "High-confidence, unambiguous, low-risk. Still recorded as applied-by policy, never silent." },
+    "summary": { "type": "string" },
+    "reasoning": { "type": "string" },
+    "evidence": {
+      "type": "object",
+      "required": ["observation_ids"],
+      "properties": {
+        "observation_ids": { "type": "array", "items": { "type": "string" } },
+        "similarity": { "type": "number" },
+        "details": { "type": "object" }
+      }
+    },
+    "change": { "type": "object", "description": "Type-specific change description." },
+    "before": { "type": "object", "description": "State captured at apply time, enabling rollback." },
+    "created_at": { "type": "string" },
+    "decided_by": { "type": "string" },
+    "decided_at": { "type": "string" },
+    "decision_reason": { "type": "string" }
+  }
+}

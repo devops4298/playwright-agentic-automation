@@ -6,3 +6,4 @@ __pycache__/
 knowledge/*
 !knowledge/.gitkeep
 .env
+node_modules/

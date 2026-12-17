@@ -6,7 +6,11 @@ import json
 import os
 import sys
 
+from .compare import compare_snapshot
 from .ingest import ingest_snapshot
+from .queries import search_elements, state_info
+from .recover import find_candidate
+from .results import build_report, record_result
 from .locators import render_selector
 from .store import KnowledgeStore, now
 
@@ -43,6 +47,48 @@ def main(argv=None) -> int:
     s.add_argument("--match-count", type=int, required=True); s.add_argument("--visible", action="store_true")
     s.add_argument("--enabled", action="store_true")
 
+    s = sub.add_parser("compare", help="diff a fresh snapshot against canonical knowledge (read-only; records an observation)")
+    for x in ("app", "env", "page", "state", "url", "snapshot"):
+        s.add_argument(f"--{x}", required=True)
+    s.add_argument("--run-id")
+
+    s = sub.add_parser("dream", help="consolidate history into pending proposals"); s.add_argument("--app", required=True)
+    s = sub.add_parser("proposals"); s.add_argument("--app", required=True); s.add_argument("--status")
+    s = sub.add_parser("apply", help="apply a pending proposal"); s.add_argument("--proposal", required=True)
+    s.add_argument("--approved-by", required=True); s.add_argument("--reason", default="")
+    s = sub.add_parser("apply-eligible", help="apply only auto-eligible proposals under an explicit policy name")
+    s.add_argument("--app", required=True); s.add_argument("--policy", required=True)
+    s = sub.add_parser("reject"); s.add_argument("--proposal", required=True)
+    s.add_argument("--rejected-by", required=True); s.add_argument("--reason", required=True)
+    s = sub.add_parser("rollback"); s.add_argument("--proposal", required=True)
+    s.add_argument("--by", required=True); s.add_argument("--reason", default="")
+    s = sub.add_parser("history", help="all versions of an entity")
+    s.add_argument("--app", required=True); s.add_argument("--kind", required=True, choices=["application", "page", "element", "locator"])
+    s.add_argument("--key", required=True)
+    s = sub.add_parser("set-active-locator", help="point an element at a specific locator version (rollback)")
+    s.add_argument("--app", required=True); s.add_argument("--element-id", required=True); s.add_argument("--version", type=int, required=True)
+
+    s = sub.add_parser("search", help="shortlist elements for a business description (agent picks)")
+    s.add_argument("--app", required=True); s.add_argument("--query", required=True)
+    s.add_argument("--page"); s.add_argument("--role"); s.add_argument("--limit", type=int, default=5)
+    s = sub.add_parser("state-info", help="signature probes to establish the current state without a snapshot")
+    s.add_argument("--app", required=True); s.add_argument("--page", required=True); s.add_argument("--state")
+    s = sub.add_parser("record-result", help="record an action or assertion result for a test step")
+    for x in ("app", "env", "run-id", "outcome"):
+        s.add_argument(f"--{x}", required=True)
+    s.add_argument("--step", type=int, required=True)
+    s.add_argument("--kind", default="action-result", choices=["action-result", "assertion-result"])
+    s.add_argument("--element-id"); s.add_argument("--locator-version", type=int); s.add_argument("--failure-reason")
+    s.add_argument("--snapshot-required", action="store_true"); s.add_argument("--source", default="execution", choices=["execution", "recovery"])
+    s.add_argument("--page"); s.add_argument("--state"); s.add_argument("--step-text"); s.add_argument("--expects", action="store_true")
+    s.add_argument("--expected"); s.add_argument("--actual"); s.add_argument("--evidence", action="append")
+    s = sub.add_parser("recover", help="find an element in ONE fresh snapshot and optionally save a new locator version")
+    for x in ("app", "env", "element-id", "snapshot"):
+        s.add_argument(f"--{x}", required=True)
+    s.add_argument("--run-id"); s.add_argument("--save", action="store_true")
+    s = sub.add_parser("report"); s.add_argument("--app", required=True); s.add_argument("--run-id", required=True)
+    s.add_argument("--test-name", default="")
+
     s = sub.add_parser("export"); s.add_argument("--app", required=True); s.add_argument("--out", required=True)
 
     a = ap.parse_args(argv)
@@ -71,6 +117,50 @@ def main(argv=None) -> int:
                                       validation={"match_count": a.match_count, "visible": a.visible,
                                                   "enabled": a.enabled, "last_validated_at": now()})
             _out(doc)
+        elif a.cmd == "compare":
+            _out(compare_snapshot(st, app=a.app, env=a.env, page_id=a.page, state_id=a.state, url=a.url,
+                                  snapshot_text=open(a.snapshot).read(), run_id=a.run_id))
+        elif a.cmd == "dream":
+            from dreaming_engine import dream
+            _out(dream(st, a.app))
+        elif a.cmd == "proposals":
+            _out([{k: p[k] for k in ("proposal_id", "type", "status", "element_id", "confidence", "auto_apply_eligible", "summary")}
+                  for p in st.proposals(a.app, a.status)])
+        elif a.cmd == "apply":
+            from dreaming_engine import apply_proposal
+            _out(apply_proposal(st, a.proposal, a.approved_by, a.reason))
+        elif a.cmd == "apply-eligible":
+            from dreaming_engine import apply_proposal
+            _out([apply_proposal(st, p["proposal_id"], f"policy:{a.policy}", "auto_apply_eligible")["proposal_id"]
+                  for p in st.proposals(a.app, "pending") if p.get("auto_apply_eligible")])
+        elif a.cmd == "reject":
+            from dreaming_engine import reject_proposal
+            _out(reject_proposal(st, a.proposal, a.rejected_by, a.reason))
+        elif a.cmd == "rollback":
+            from dreaming_engine import rollback_proposal
+            _out(rollback_proposal(st, a.proposal, a.by, a.reason))
+        elif a.cmd == "history":
+            _out(st.history(a.kind, a.app, a.key))
+        elif a.cmd == "set-active-locator":
+            el = st.latest("element", a.app, a.element_id)
+            if el is None or st.get("locator", a.app, a.element_id, a.version) is None:
+                raise KeyError("element or locator version not found")
+            _out(st.put("element", a.app, a.element_id, {**el, "active_locator_version": a.version})[0])
+        elif a.cmd == "search":
+            _out(search_elements(st, a.app, a.query, a.page, a.role, a.limit))
+        elif a.cmd == "state-info":
+            _out(state_info(st, a.app, a.page, a.state))
+        elif a.cmd == "record-result":
+            o = record_result(st, app=a.app, env=a.env, run_id=a.run_id, step=a.step, outcome=a.outcome, kind=a.kind,
+                              element_id=a.element_id, locator_version=a.locator_version, failure_reason=a.failure_reason,
+                              snapshot_required=a.snapshot_required, source=a.source, page_id=a.page, state_id=a.state,
+                              step_text=a.step_text, expects=a.expects, expected=a.expected, actual=a.actual, evidence=a.evidence)
+            _out({"recorded": o["observation_id"]})
+        elif a.cmd == "recover":
+            _out(find_candidate(st, app=a.app, env=a.env, element_id=a.element_id, snapshot_text=open(a.snapshot).read(),
+                                run_id=a.run_id, save=a.save))
+        elif a.cmd == "report":
+            _out(build_report(st, a.app, a.run_id, a.test_name))
         elif a.cmd == "export":
             st.export_json(a.app, a.out); _out({"exported_to": a.out})
     except (ValueError, KeyError) as e:

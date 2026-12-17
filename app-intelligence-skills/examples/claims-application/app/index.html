@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Claims Portal</title>
+<style>body{font-family:sans-serif;margin:2rem}.err{color:#b00}nav a{margin-right:1rem}[role=tab][aria-selected=true]{font-weight:bold}label{display:block;margin:.5rem 0 .1rem}</style></head>
+<body>
+<header><h1>Claims Portal</h1>
+<nav aria-label="Main"><a href="#/claims">Claims</a><a href="#/claim/new">New Claim</a></nav></header>
+<main id="main"></main>
+<script>
+// Mock enterprise app for framework testing. ?v=2 simulates a UI release with drift.
+const V = new URLSearchParams(location.search).get("v") === "2" ? 2 : 1;
+const L = V === 2
+  ? { name: "Claimant full name", submit: "Send Claim", cancel: null, extra: '<button type="button">Attach Document</button>' }
+  : { name: "Claimant name", submit: "Submit Claim", cancel: "Cancel", extra: "" };
+const $ = s => document.querySelector(s);
+const main = $("#main");
+let tab = "details";
+function claims() {
+  main.innerHTML = `<h2>Claims</h2>
+  <table aria-label="Claims list"><thead><tr><th>Reference</th><th>Status</th></tr></thead><tbody>
+  <tr><td><a href="#/claim/CLM-1001">CLM-1001</a></td><td>Approved</td></tr>
+  <tr><td><a href="#/claim/CLM-1002">CLM-1002</a></td><td>Pending</td></tr></tbody></table>`;
+}
+function claim(id) {
+  main.innerHTML = `<h2>Claim Details</h2>
+  <div role="tablist" aria-label="Claim sections">
+    <button role="tab" aria-selected="${tab==="details"}" id="t-d">Details</button>
+    <button role="tab" aria-selected="${tab==="docs"}" id="t-x">Documents</button></div>
+  <div id="panel"></div>`;
+  $("#t-d").onclick = () => { tab = "details"; claim(id); };
+  $("#t-x").onclick = () => { tab = "docs"; claim(id); };
+  if (tab === "docs") { $("#panel").innerHTML = `<p>No documents attached.</p>`; return; }
+  $("#panel").innerHTML = `<form aria-label="Claim details" novalidate>
+    <label for="n">${L.name}</label><input id="n" name="n">
+    <label for="a">Claim amount</label><input id="a" name="a" inputmode="decimal">
+    <label for="t">Claim type</label><select id="t"><option value="">Select</option><option>Auto</option><option>Home</option><option>Health</option></select>
+    <label for="d">Description</label><textarea id="d"></textarea>
+    <div id="errs" role="alert"></div>
+    <p><button type="button" id="save">Save Draft</button> <button type="submit">${L.submit}</button>
+    ${L.extra}${L.cancel ? ` <a href="#/claims">${L.cancel}</a>` : ""}</p></form><div id="done" role="status"></div>`;
+  $("form").onsubmit = e => {
+    e.preventDefault();
+    const errs = [];
+    if (!$("#n").value.trim()) errs.push(`${L.name} is required`);
+    if (!/^\d+(\.\d{1,2})?$/.test($("#a").value.trim())) errs.push("Claim amount must be a number");
+    if (!$("#t").value) errs.push("Claim type is required");
+    $("#errs").innerHTML = errs.map(x => `<div class="err">${x}</div>`).join("");
+    $("#done").textContent = errs.length ? "" : `Claim submitted successfully. Reference: CLM-${1000 + Math.floor(Math.random()*9000)}`;
+  };
+  $("#save").onclick = () => { $("#done").textContent = "Draft saved"; };
+}
+function route() {
+  const h = location.hash || "#/claims";
+  if (h.startsWith("#/claim/")) claim(h.split("/")[2]); else claims();
+}
+addEventListener("hashchange", route); route();
+</script></body></html>

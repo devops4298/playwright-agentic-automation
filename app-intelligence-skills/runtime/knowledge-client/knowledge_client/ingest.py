@@ -81,7 +81,7 @@ def ingest_snapshot(store: KnowledgeStore, *, app: str, env: str, page_id: str, 
             "schema_version": "1.0", "application_id": app, "element_id": r.element_id, "page_id": page_id,
             "state_ids": states, "component_id": comp_id, "name": c.name, "role": c.role,
             "accessible_name": c.name, "active_locator_version": (prev or {}).get("active_locator_version") or loc["version"],
-            "status": "active", "repeating": r.repeating, "review_flags": r.review_flags, "identity_key": r.key,
+            "status": "active", "repeating": r.repeating, **({"options": c.options} if c.options else {}), "review_flags": r.review_flags, "identity_key": r.key,
             "observation_refs": sorted(set((prev or {}).get("observation_refs", [])) | {obs_id}),
         })
         active = store.get("locator", app, r.element_id, el["active_locator_version"]) or loc

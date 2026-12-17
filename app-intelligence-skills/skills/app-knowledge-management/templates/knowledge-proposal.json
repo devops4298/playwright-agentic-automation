@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "proposal_id": "prp-<id>",
+  "application_id": "<application-id>",
+  "type": "locator-update",
+  "status": "pending",
+  "element_id": "<element.id>",
+  "confidence": 0.9,
+  "auto_apply_eligible": false,
+  "summary": "<one line: what changes and why>",
+  "reasoning": "<why the evidence supports this and what alternatives were rejected>",
+  "evidence": {
+    "observation_ids": ["obs-<id>"],
+    "similarity": 0.9,
+    "details": {}
+  },
+  "change": { "old_name": "<before>", "new_name": "<after>" },
+  "created_at": "<iso-8601>"
+}

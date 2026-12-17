@@ -27,6 +27,8 @@ CREATE TABLE IF NOT EXISTS docs(
   doc TEXT NOT NULL, created_at TEXT NOT NULL, PRIMARY KEY(kind, app, key, version));
 CREATE TABLE IF NOT EXISTS observations(
   observation_id TEXT PRIMARY KEY, app TEXT NOT NULL, doc TEXT NOT NULL, created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS proposals(
+  proposal_id TEXT PRIMARY KEY, app TEXT NOT NULL, doc TEXT NOT NULL, created_at TEXT NOT NULL);
 """
 
 
@@ -46,7 +48,7 @@ class KnowledgeStore:
         self.db.executescript(_DDL)
         self._validators = {
             k: Draft202012Validator(json.loads((SCHEMA_DIR / f"{k}.schema.json").read_text()))
-            for k in (*KINDS, "observation")
+            for k in (*KINDS, "observation", "proposal")
         }
 
     def _validate(self, kind: str, doc: dict) -> None:
@@ -116,7 +118,24 @@ class KnowledgeStore:
 
     def observations(self, app: str) -> list[dict]:
         return [json.loads(r[0]) for r in self.db.execute(
-            "SELECT doc FROM observations WHERE app=? ORDER BY created_at, observation_id", (app,))]
+            "SELECT doc FROM observations WHERE app=? ORDER BY rowid", (app,))]
+
+    # ---- proposals -----------------------------------------------------------------------
+    def save_proposal(self, doc: dict) -> dict:
+        self._validate("proposal", doc)
+        self.db.execute("INSERT OR REPLACE INTO proposals VALUES(?,?,?,COALESCE((SELECT created_at FROM proposals WHERE proposal_id=?),?))",
+                        (doc["proposal_id"], doc["application_id"], json.dumps(doc, sort_keys=True), doc["proposal_id"], now()))
+        self.db.commit()
+        return doc
+
+    def get_proposal(self, proposal_id: str) -> dict | None:
+        row = self.db.execute("SELECT doc FROM proposals WHERE proposal_id=?", (proposal_id,)).fetchone()
+        return json.loads(row[0]) if row else None
+
+    def proposals(self, app: str, status: str | None = None) -> list[dict]:
+        docs = [json.loads(r[0]) for r in self.db.execute(
+            "SELECT doc FROM proposals WHERE app=? ORDER BY created_at, proposal_id", (app,))]
+        return [d for d in docs if status is None or d["status"] == status]
 
     # ---- helpers -------------------------------------------------------------------------
     def known_identities(self, app: str, page_id: str) -> dict[str, str]:

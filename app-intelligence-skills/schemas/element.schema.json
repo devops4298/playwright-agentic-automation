@@ -141,6 +141,13 @@
     "identity_key": {
       "type": "string",
       "description": "Deterministic page|role|name|component key used to re-find this identity across observations."
+    },
+    "options": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Values of a native select/combobox, as observed."
     }
   },
   "$defs": {

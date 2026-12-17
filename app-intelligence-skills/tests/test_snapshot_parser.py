@@ -57,3 +57,9 @@ def test_bad_line_raises():
     import pytest
     with pytest.raises(ValueError):
         parse_snapshot("this is not a snapshot\n")
+
+
+def test_select_options_are_values_not_elements():
+    snap = ('- combobox "Claim type" [ref=e1]:\n  - option "Select" [selected]\n  - option "Auto"\n  - option "Home"\n')
+    cands = extract_candidates(parse_snapshot(snap))
+    assert [c.role for c in cands] == ["combobox"] and cands[0].options == ["Select", "Auto", "Home"]

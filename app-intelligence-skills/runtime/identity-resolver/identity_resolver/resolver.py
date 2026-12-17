@@ -10,6 +10,7 @@ Guarantees:
 """
 from __future__ import annotations
 
+import difflib
 import re
 import unicodedata
 from dataclasses import dataclass, field
@@ -105,3 +106,29 @@ def resolve_identities(
         resolved.append(ResolvedElement(eid, first, len(members), len(members) > 1, flags, key))
     resolved.sort(key=lambda r: r.candidate.order)
     return resolved, skipped
+
+
+def name_similarity(a: str | None, b: str | None) -> float:
+    """Deterministic name similarity in [0,1]: blend of character ratio and token containment."""
+    na, nb = _norm(a), _norm(b)
+    if not na or not nb:
+        return 0.0
+    if na == nb:
+        return 1.0
+    ratio = difflib.SequenceMatcher(None, na, nb).ratio()
+    ta, tb = set(re.findall(r"\w+", na)), set(re.findall(r"\w+", nb))
+    overlap = len(ta & tb) / min(len(ta), len(tb)) if ta and tb else 0.0
+    return round(0.6 * ratio + 0.4 * overlap, 4)
+
+
+def rekey(key: str, new_name: str) -> str:
+    """Replace the name component of an identity key (page|role|name|comp_role|comp_name)."""
+    head, comp_role, comp_name = key.rsplit("|", 2)
+    page, role, _ = head.split("|", 2)
+    return "|".join([page, role, _norm(new_name), comp_role, comp_name])
+
+
+def char_similarity(a: str | None, b: str | None) -> float:
+    """Pure character-level ratio (used for near-duplicate detection, where plurals/typos matter)."""
+    na, nb = _norm(a), _norm(b)
+    return round(difflib.SequenceMatcher(None, na, nb).ratio(), 4) if na and nb else 0.0
