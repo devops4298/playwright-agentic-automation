@@ -17,7 +17,7 @@ Browser control is always Playwright MCP. Parsing, identity, retrieval, validati
 
 ## Status
 
-Phase 1 (foundation) done; Playwright MCP verified live (see `integrations/playwright-mcp.md`). Phase 2 started: `runtime/snapshot-parser` (done, fixture-tested); identity-resolver, knowledge-client next. See `schemas/`, `skills/locator-intelligence`, `skills/browser-safety-and-governance`, `integrations/playwright-mcp.md`.
+Phases 1 (foundation) and 2 (application discovery) are implemented and validated live against a demo app. Next: Phase 3 (knowledge management and Dreaming), 4 (autonomous execution), 5 (evaluation and portability).
 
 ## Development
 
