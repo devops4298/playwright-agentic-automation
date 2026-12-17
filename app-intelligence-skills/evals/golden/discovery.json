@@ -1,0 +1,134 @@
+{
+ "cases": [
+  {
+   "id": "claims-list",
+   "app": "claims-portal",
+   "page": "claims-list",
+   "state": "claims-list-default",
+   "prefix": "claim",
+   "overrides": {
+    "button|Submit Claim": "claim.submit-button",
+    "combobox|Claim type": "claim.type-select",
+    "link|New Claim": "claim.new-claim-link",
+    "textbox|Claim amount": "claim.amount-input"
+   },
+   "snapshot": "snapshots/claims-list.yml",
+   "expected_elements": [
+    "claim.claims-link",
+    "claim.new-claim-link",
+    "claim.clm-1001-link",
+    "claim.clm-1002-link"
+   ]
+  },
+  {
+   "id": "claim-details-default",
+   "app": "claims-portal",
+   "page": "claim-details",
+   "state": "claim-details-default",
+   "prefix": "claim",
+   "overrides": {
+    "button|Submit Claim": "claim.submit-button",
+    "combobox|Claim type": "claim.type-select",
+    "link|New Claim": "claim.new-claim-link",
+    "textbox|Claim amount": "claim.amount-input"
+   },
+   "snapshot": "snapshots/claims-details.yml",
+   "expected_elements": [
+    "claim.claims-link",
+    "claim.new-claim-link",
+    "claim.details-tab",
+    "claim.documents-tab",
+    "claim.claimant-name-input",
+    "claim.amount-input",
+    "claim.type-select",
+    "claim.description-input",
+    "claim.save-draft-button",
+    "claim.submit-button",
+    "claim.cancel-link"
+   ]
+  },
+  {
+   "id": "claim-details-documents-tab",
+   "app": "claims-portal",
+   "page": "claim-details",
+   "state": "claim-details-documents",
+   "prefix": "claim",
+   "overrides": {
+    "button|Submit Claim": "claim.submit-button",
+    "combobox|Claim type": "claim.type-select",
+    "link|New Claim": "claim.new-claim-link",
+    "textbox|Claim amount": "claim.amount-input"
+   },
+   "snapshot": "snapshots/claims-details-docs.yml",
+   "expected_elements": [
+    "claim.claims-link",
+    "claim.new-claim-link",
+    "claim.details-tab",
+    "claim.documents-tab"
+   ]
+  },
+  {
+   "id": "claim-details-validation",
+   "app": "claims-portal",
+   "page": "claim-details",
+   "state": "claim-details-validation",
+   "prefix": "claim",
+   "overrides": {
+    "button|Submit Claim": "claim.submit-button",
+    "combobox|Claim type": "claim.type-select",
+    "link|New Claim": "claim.new-claim-link",
+    "textbox|Claim amount": "claim.amount-input"
+   },
+   "snapshot": "snapshots/claims-details-validation.yml",
+   "expected_elements": [
+    "claim.claims-link",
+    "claim.new-claim-link",
+    "claim.details-tab",
+    "claim.documents-tab",
+    "claim.claimant-name-input",
+    "claim.amount-input",
+    "claim.type-select",
+    "claim.description-input",
+    "claim.save-draft-button",
+    "claim.submit-button",
+    "claim.cancel-link"
+   ]
+  },
+  {
+   "id": "todomvc-empty",
+   "app": "todomvc",
+   "page": "todo-list",
+   "state": "todo-list-default",
+   "prefix": "todo",
+   "snapshot": "snapshots/todomvc-empty.yml",
+   "expected_elements": [
+    "todo.real-todomvc-app-link",
+    "todo.what-needs-to-be-done-input",
+    "todo.remo-h-jansen-link",
+    "todo.todomvc-link"
+   ]
+  },
+  {
+   "id": "todomvc-two-items-repeating",
+   "app": "todomvc",
+   "page": "todo-list",
+   "state": "todo-list-populated",
+   "prefix": "todo",
+   "snapshot": "snapshots/todomvc-two-items.yml",
+   "expected_elements": [
+    "todo.real-todomvc-app-link",
+    "todo.what-needs-to-be-done-input",
+    "todo.mark-all-as-complete-checkbox",
+    "todo.toggle-todo-checkbox",
+    "todo.all-link",
+    "todo.active-link",
+    "todo.completed-link",
+    "todo.remo-h-jansen-link",
+    "todo.todomvc-link"
+   ],
+   "expect_repeating": [
+    "todo.toggle-todo-checkbox"
+   ]
+  }
+ ]
+}

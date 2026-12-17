@@ -1,0 +1,26 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - heading "Claims Portal" [level=1] [ref=e3]
+    - navigation "Main" [ref=e4]:
+      - link "Claims" [ref=e5] [cursor=pointer]:
+        - /url: /app/index.html#/claims
+      - link "New Claim" [ref=e6] [cursor=pointer]:
+        - /url: /app/index.html#/claim/new
+  - main [ref=e7]:
+    - heading "Claims" [level=2] [ref=e8]
+    - table "Claims list" [ref=e9]:
+      - rowgroup [ref=e10]:
+        - row [ref=e11]:
+          - columnheader "Reference" [ref=e12]
+          - columnheader "Status" [ref=e13]
+      - rowgroup [ref=e14]:
+        - row [ref=e15]:
+          - cell [ref=e16]:
+            - link "CLM-1001" [ref=e17] [cursor=pointer]:
+              - /url: /app/index.html#/claim/CLM-1001
+          - cell "Approved" [ref=e18]
+        - row [ref=e19]:
+          - cell [ref=e20]:
+            - link "CLM-1002" [ref=e21] [cursor=pointer]:
+              - /url: /app/index.html#/claim/CLM-1002
+          - cell "Pending" [ref=e22]

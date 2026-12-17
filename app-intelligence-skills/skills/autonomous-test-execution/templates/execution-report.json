@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "run_id": "<run-id>",
+  "application_id": "<application-id>",
+  "test_name": "<test case name>",
+  "status": "passed | failed | blocked | incomplete | not-executed",
+  "steps": [
+    {
+      "step": 1,
+      "text": "<step as written>",
+      "status": "passed | failed | blocked | unverified | not-executed",
+      "element_id": "<element.id or null>",
+      "locator_version_used": 1,
+      "attempts": 1,
+      "snapshot_required": false,
+      "recovered": false,
+      "failure_reasons": [],
+      "assertions": [{ "expected": "<text>", "actual": "<text>", "outcome": "success | failure" }],
+      "evidence": ["knowledge/<app>/evidence/<file>.png"]
+    }
+  ],
+  "metrics": {
+    "action_steps": 0,
+    "memory_hit_rate": 1.0,
+    "snapshot_fallback_steps": 0,
+    "snapshot_fallback_rate": 0.0,
+    "recoveries": 0,
+    "recovery_success_rate": null,
+    "assertions": 1,
+    "assertions_passed": 1
+  },
+  "generated_at": "<iso-8601>"
+}

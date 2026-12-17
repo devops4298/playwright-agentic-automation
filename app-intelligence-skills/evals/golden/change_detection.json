@@ -1,0 +1,400 @@
+{
+ "cases": [
+  {
+   "id": "identical-no-drift",
+   "app": "claims-portal",
+   "page": "claim-details",
+   "state": "claim-details-default",
+   "prefix": "claim",
+   "overrides": {
+    "button|Submit Claim": "claim.submit-button",
+    "combobox|Claim type": "claim.type-select",
+    "link|New Claim": "claim.new-claim-link",
+    "textbox|Claim amount": "claim.amount-input"
+   },
+   "snapshot": "snapshots/claims-details.yml",
+   "expect": {
+    "missing": [],
+    "new": [],
+    "proposals": []
+   }
+  },
+  {
+   "id": "rename-label-textbox",
+   "app": "claims-portal",
+   "page": "claim-details",
+   "state": "claim-details-default",
+   "prefix": "claim",
+   "overrides": {
+    "button|Submit Claim": "claim.submit-button",
+    "combobox|Claim type": "claim.type-select",
+    "link|New Claim": "claim.new-claim-link",
+    "textbox|Claim amount": "claim.amount-input"
+   },
+   "snapshot": "snapshots/claims-details.yml",
+   "edits": [
+    [
+     "replace",
+     "textbox \"Claimant name\"",
+     "textbox \"Claimant full name\""
+    ]
+   ],
+   "expect": {
+    "missing": [
+     "claim.claimant-name-input"
+    ],
+    "new": [
+     "Claimant full name"
+    ],
+    "proposals": [
+     [
+      "locator-update",
+      "claim.claimant-name-input"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "rename-button-and-add-button",
+   "app": "claims-portal",
+   "page": "claim-details",
+   "state": "claim-details-default",
+   "prefix": "claim",
+   "overrides": {
+    "button|Submit Claim": "claim.submit-button",
+    "combobox|Claim type": "claim.type-select",
+    "link|New Claim": "claim.new-claim-link",
+    "textbox|Claim amount": "claim.amount-input"
+   },
+   "snapshot": "snapshots/claims-details.yml",
+   "edits": [
+    [
+     "replace",
+     "button \"Submit Claim\"",
+     "button \"Send Claim\""
+    ],
+    [
+     "insert_after",
+     "button \"Save Draft\"",
+     "- button \"Attach Document\" [ref=e99]"
+    ]
+   ],
+   "expect": {
+    "missing": [
+     "claim.submit-button"
+    ],
+    "new": [
+     "Send Claim",
+     "Attach Document"
+    ],
+    "proposals": [
+     [
+      "locator-update",
+      "claim.submit-button"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "rename-select",
+   "app": "claims-portal",
+   "page": "claim-details",
+   "state": "claim-details-default",
+   "prefix": "claim",
+   "overrides": {
+    "button|Submit Claim": "claim.submit-button",
+    "combobox|Claim type": "claim.type-select",
+    "link|New Claim": "claim.new-claim-link",
+    "textbox|Claim amount": "claim.amount-input"
+   },
+   "snapshot": "snapshots/claims-details.yml",
+   "edits": [
+    [
+     "replace",
+     "combobox \"Claim type\"",
+     "combobox \"Type of claim\""
+    ]
+   ],
+   "expect": {
+    "missing": [
+     "claim.type-select"
+    ],
+    "new": [
+     "Type of claim"
+    ],
+    "proposals": [
+     [
+      "locator-update",
+      "claim.type-select"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "add-element-only",
+   "app": "claims-portal",
+   "page": "claim-details",
+   "state": "claim-details-default",
+   "prefix": "claim",
+   "overrides": {
+    "button|Submit Claim": "claim.submit-button",
+    "combobox|Claim type": "claim.type-select",
+    "link|New Claim": "claim.new-claim-link",
+    "textbox|Claim amount": "claim.amount-input"
+   },
+   "snapshot": "snapshots/claims-details.yml",
+   "edits": [
+    [
+     "insert_after",
+     "button \"Save Draft\"",
+     "- button \"Export PDF\" [ref=e99]"
+    ]
+   ],
+   "expect": {
+    "missing": [],
+    "new": [
+     "Export PDF"
+    ],
+    "proposals": []
+   }
+  },
+  {
+   "id": "remove-once-is-noise",
+   "app": "claims-portal",
+   "page": "claim-details",
+   "state": "claim-details-default",
+   "prefix": "claim",
+   "overrides": {
+    "button|Submit Claim": "claim.submit-button",
+    "combobox|Claim type": "claim.type-select",
+    "link|New Claim": "claim.new-claim-link",
+    "textbox|Claim amount": "claim.amount-input"
+   },
+   "snapshot": "snapshots/claims-details.yml",
+   "edits": [
+    [
+     "delete_line",
+     "tab \"Documents\""
+    ]
+   ],
+   "expect": {
+    "missing": [
+     "claim.documents-tab"
+    ],
+    "new": [],
+    "proposals": []
+   }
+  },
+  {
+   "id": "remove-twice-mark-missing",
+   "app": "claims-portal",
+   "page": "claim-details",
+   "state": "claim-details-default",
+   "prefix": "claim",
+   "overrides": {
+    "button|Submit Claim": "claim.submit-button",
+    "combobox|Claim type": "claim.type-select",
+    "link|New Claim": "claim.new-claim-link",
+    "textbox|Claim amount": "claim.amount-input"
+   },
+   "snapshot": "snapshots/claims-details.yml",
+   "compares": 2,
+   "edits": [
+    [
+     "delete_line",
+     "tab \"Documents\""
+    ]
+   ],
+   "expect": {
+    "missing": [
+     "claim.documents-tab"
+    ],
+    "new": [],
+    "proposals": [
+     [
+      "mark-missing",
+      "claim.documents-tab"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "todomvc-rename-textbox",
+   "app": "todomvc",
+   "page": "todo-list",
+   "state": "todo-list-populated",
+   "prefix": "todo",
+   "snapshot": "snapshots/todomvc-two-items.yml",
+   "edits": [
+    [
+     "replace",
+     "textbox \"What needs to be done?\" [active]",
+     "textbox \"What needs doing?\""
+    ]
+   ],
+   "expect": {
+    "missing": [
+     "todo.what-needs-to-be-done-input"
+    ],
+    "new": [
+     "What needs doing?"
+    ],
+    "proposals": [
+     [
+      "locator-update",
+      "todo.what-needs-to-be-done-input"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "unrelated-rename-not-paired",
+   "app": "todomvc",
+   "page": "todo-list",
+   "state": "todo-list-populated",
+   "prefix": "todo",
+   "snapshot": "snapshots/todomvc-two-items.yml",
+   "edits": [
+    [
+     "replace",
+     "link \"Active\"",
+     "link \"Pending\""
+    ]
+   ],
+   "expect": {
+    "missing": [
+     "todo.active-link"
+    ],
+    "new": [
+     "Pending"
+    ],
+    "proposals": []
+   }
+  },
+  {
+   "id": "unrelated-rename-twice",
+   "app": "todomvc",
+   "page": "todo-list",
+   "state": "todo-list-populated",
+   "prefix": "todo",
+   "snapshot": "snapshots/todomvc-two-items.yml",
+   "compares": 2,
+   "edits": [
+    [
+     "replace",
+     "link \"Active\"",
+     "link \"Pending\""
+    ]
+   ],
+   "expect": {
+    "missing": [
+     "todo.active-link"
+    ],
+    "new": [
+     "Pending"
+    ],
+    "proposals": [
+     [
+      "mark-missing",
+      "todo.active-link"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ambiguous-double-rename-refused",
+   "app": "reports",
+   "page": "p",
+   "state": "p-default",
+   "prefix": "x",
+   "snapshot": "snapshots/report-links.yml",
+   "edits": [
+    [
+     "replace",
+     "Report One",
+     "Report Three"
+    ],
+    [
+     "replace",
+     "Report Two",
+     "Report Four"
+    ]
+   ],
+   "expect": {
+    "missing": [
+     "x.report-one-link",
+     "x.report-two-link"
+    ],
+    "new": [
+     "Report Three",
+     "Report Four"
+    ],
+    "proposals": [],
+    "unresolved_min": 1
+   }
+  },
+  {
+   "id": "near-duplicate-identities",
+   "app": "dups",
+   "page": "p",
+   "state": "p-default",
+   "prefix": "x",
+   "snapshot": "snapshots/dup-buttons.yml",
+   "kind": "duplicate",
+   "expect": {
+    "missing": [],
+    "new": [],
+    "proposals": [
+     [
+      "merge-duplicates",
+      "x.submit-claims-button"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "two-failures-stale-locator",
+   "app": "todomvc",
+   "page": "todo-list",
+   "state": "todo-list-populated",
+   "prefix": "todo",
+   "snapshot": "snapshots/todomvc-two-items.yml",
+   "kind": "stale",
+   "failures": [
+    {
+     "element": "todo.what-needs-to-be-done-input",
+     "count": 2
+    }
+   ],
+   "expect": {
+    "missing": [],
+    "new": [],
+    "proposals": [
+     [
+      "stale-locator",
+      "todo.what-needs-to-be-done-input"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "one-failure-is-not-enough",
+   "app": "todomvc",
+   "page": "todo-list",
+   "state": "todo-list-populated",
+   "prefix": "todo",
+   "snapshot": "snapshots/todomvc-two-items.yml",
+   "failures": [
+    {
+     "element": "todo.what-needs-to-be-done-input",
+     "count": 1
+    }
+   ],
+   "expect": {
+    "missing": [],
+    "new": [],
+    "proposals": []
+   }
+  }
+ ]
+}

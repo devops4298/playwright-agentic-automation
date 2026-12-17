@@ -160,6 +160,7 @@ console.log("\n== 5. Execute again on v2 with consolidated knowledge ==");
 const r3 = await runTest("v2, consolidated", `${BASE}?v=2#/claims`);
 check(r3.status === "passed" && r3.snapshotCalls === 0 && r3.metrics.memory_hit_rate === 1, "passes with zero snapshots: learned once, reused");
 
+fs.writeFileSync(`${K}/lifecycle-summary.json`, JSON.stringify({ runs: [r1, r2, r3].map(r => ({ status: r.status, snapshot_calls: r.snapshotCalls, metrics: r.metrics })) }, null, 1));
 console.log(`\nobservations: ${aik("export", ...APP, "--out", `${K}/export`) && fs.readdirSync(`${K}/export`).join(",")}`);
 await mcp.close();
 console.log(failures ? `\nLIFECYCLE EVAL FAILED (${failures} checks)` : "\nLIFECYCLE EVAL PASSED");

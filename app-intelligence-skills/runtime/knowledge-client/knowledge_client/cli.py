@@ -15,6 +15,7 @@ from .locators import render_selector
 from .store import KnowledgeStore, now
 
 DEFAULT_DB = "knowledge/knowledge.db"
+GOLDEN_DEFAULT = os.path.join(os.environ.get("AIK_ROOT", "."), "evals", "golden")
 
 
 def _out(obj):
@@ -89,6 +90,9 @@ def main(argv=None) -> int:
     s = sub.add_parser("report"); s.add_argument("--app", required=True); s.add_argument("--run-id", required=True)
     s.add_argument("--test-name", default="")
 
+    s = sub.add_parser("eval", help="run the golden evaluation; exit 1 if any threshold is violated")
+    s.add_argument("--golden", default=GOLDEN_DEFAULT); s.add_argument("--live-summary")
+
     s = sub.add_parser("export"); s.add_argument("--app", required=True); s.add_argument("--out", required=True)
 
     a = ap.parse_args(argv)
@@ -161,6 +165,11 @@ def main(argv=None) -> int:
                                 run_id=a.run_id, save=a.save))
         elif a.cmd == "report":
             _out(build_report(st, a.app, a.run_id, a.test_name))
+        elif a.cmd == "eval":
+            from evaluation_runner import run_all
+            res = run_all(a.golden, a.live_summary)
+            _out(res)
+            return 0 if res["passed"] else 1
         elif a.cmd == "export":
             st.export_json(a.app, a.out); _out({"exported_to": a.out})
     except (ValueError, KeyError) as e:

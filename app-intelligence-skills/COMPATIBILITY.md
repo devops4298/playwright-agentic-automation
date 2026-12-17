@@ -11,10 +11,15 @@ The skills are portable Markdown. They assume only: (1) the agent can read skill
 5. Skills reference each other by name. Shared rules live in the supporting skills; main skills don't copy them.
 6. No application-specific knowledge in `skills/`. That lives in `knowledge/<application_id>/`.
 
-## Matrix (to be filled in during Phase 5)
+## Matrix
+
+"Validated" means exercised by automated tests or the live lifecycle eval in this repo. Nothing here claims an LLM agent was run end to end in any harness yet.
 
 | Harness | Skill loading | Playwright MCP | Runtime CLI | Status |
 |---|---|---|---|---|
-| Claude Code | native Agent Skills | yes | yes | not yet tested |
-| Gemini CLI | via context/extension | yes | yes | not yet tested |
-| Codex | via AGENTS.md / skills | yes | yes | not yet tested |
+| (any) via MCP client | n/a (script plays the agent) | validated: `@playwright/mcp@latest`, selector targets, `--snapshot-mode none`, `browser_find`, `browser_snapshot filename` | validated | `evals/live/lifecycle.mjs` passes against the mock Claims Portal |
+| Claude Code | native `.claude/skills`, installer provided, structure tests pass | configuration documented | works from any directory | **agent end-to-end run: not yet done** |
+| Gemini CLI | context-file import (`GEMINI.md`) | configuration documented | same | **untested** (CLI not available when built) |
+| Codex | `AGENTS.md` snippet | configuration documented | same | **untested** (CLI not available when built) |
+
+Version-sensitive facts (verify when upgrading Playwright MCP): tool names (`browser_run_code_unsafe`, `browser_find`), the `target` parameter accepting selectors, strict-mode errors for non-unique selectors, `--snapshot-mode none`. `evals/live/lifecycle.mjs` fails loudly if these change.

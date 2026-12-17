@@ -1,0 +1,33 @@
+- generic [ref=f1e1]:
+  - banner [ref=f1e2]:
+    - heading "Claims Portal" [level=1] [ref=f1e3]
+    - navigation "Main" [ref=f1e4]:
+      - link "Claims" [ref=f1e5] [cursor=pointer]:
+        - /url: /app/index.html?v=2#/claims
+      - link "New Claim" [ref=f1e6] [cursor=pointer]:
+        - /url: /app/index.html?v=2#/claim/new
+  - main [ref=f1e7]:
+    - heading "Claim Details" [level=2] [ref=f1e8]
+    - tablist "Claim sections" [ref=f1e9]:
+      - tab "Details" [selected] [ref=f1e10]
+      - tab "Documents" [ref=f1e11]
+    - generic [ref=f1e12]:
+      - form "Claim details" [ref=f1e13]:
+        - generic [ref=f1e14]: Claimant full name
+        - textbox "Claimant full name" [ref=f1e15]: Jane Doe
+        - generic [ref=f1e16]: Claim amount
+        - textbox "Claim amount" [ref=f1e17]: "1500.00"
+        - generic [ref=f1e18]: Claim type
+        - combobox "Claim type" [ref=f1e19]:
+          - option "Select"
+          - option "Auto" [selected]
+          - option "Home"
+          - option "Health"
+        - generic [ref=f1e20]: Description
+        - textbox "Description" [ref=f1e21]
+        - alert
+        - paragraph [ref=f1e22]:
+          - button "Save Draft" [ref=f1e23]
+          - button "Send Claim" [active] [ref=f1e24]
+          - button "Attach Document" [ref=f1e25]
+      - status [ref=f1e26]: "Claim submitted successfully. Reference: CLM-6514"

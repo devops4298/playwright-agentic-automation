@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
-# Launcher for the deterministic runtime CLI. Usage: bin/aik <command> ...
-ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+# Launcher for the deterministic runtime CLI. Works from any directory; relative file arguments
+# resolve against YOUR current directory. Knowledge DB defaults to <repo>/knowledge/knowledge.db (override: AIK_DB).
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PY="${AIK_PYTHON:-$ROOT/.venv/bin/python}"
 [ -x "$PY" ] || PY=python3
-export PYTHONPATH="$ROOT/runtime/snapshot-parser:$ROOT/runtime/identity-resolver:$ROOT/runtime/knowledge-client:$ROOT/runtime/dreaming-engine${PYTHONPATH:+:$PYTHONPATH}"
-cd "$ROOT" && exec "$PY" -m knowledge_client "$@"
+export PYTHONPATH="$ROOT/runtime/snapshot-parser:$ROOT/runtime/identity-resolver:$ROOT/runtime/knowledge-client:$ROOT/runtime/dreaming-engine:$ROOT/runtime/evaluation-runner${PYTHONPATH:+:$PYTHONPATH}"
+export AIK_DB="${AIK_DB:-$ROOT/knowledge/knowledge.db}"
+export AIK_ROOT="$ROOT"
+exec "$PY" -m knowledge_client "$@"

@@ -1,0 +1,47 @@
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - text: This is just a demo of TodoMVC for testing, not the
+    - link "real TodoMVC app." [ref=e3] [cursor=pointer]:
+      - /url: https://todomvc.com/
+  - generic [ref=e5]:
+    - generic [ref=e6]:
+      - heading "todos" [level=1] [ref=e7]
+      - textbox "What needs to be done?" [active] [ref=e8]
+    - generic [ref=e15]:
+      - checkbox "❯Mark all as complete" [ref=e16]
+      - generic [ref=e17]: ❯Mark all as complete
+      - list [ref=e18]:
+        - listitem [ref=e19]:
+          - generic [ref=e20]:
+            - checkbox "Toggle Todo" [ref=e21]
+            - generic [ref=e22]: buy milk
+            - text: ×
+        - listitem [ref=e23]:
+          - generic [ref=e24]:
+            - checkbox "Toggle Todo" [ref=e25]
+            - generic [ref=e26]: walk dog
+            - text: ×
+    - generic [ref=e27]:
+      - generic [ref=e28]:
+        - strong [ref=e29]: "2"
+        - text: items left
+      - list [ref=e30]:
+        - listitem [ref=e31]:
+          - link "All" [ref=e32] [cursor=pointer]:
+            - /url: /todomvc/#/
+        - listitem [ref=e33]:
+          - link "Active" [ref=e34] [cursor=pointer]:
+            - /url: /todomvc/#/active
+        - listitem [ref=e35]:
+          - link "Completed" [ref=e36] [cursor=pointer]:
+            - /url: /todomvc/#/completed
+  - contentinfo [ref=e9]:
+    - paragraph [ref=e10]: Double-click to edit a todo
+    - paragraph [ref=e11]:
+      - text: Created by
+      - link "Remo H. Jansen" [ref=e12] [cursor=pointer]:
+        - /url: http://github.com/remojansen/
+    - paragraph [ref=e13]:
+      - text: Part of
+      - link "TodoMVC" [ref=e14] [cursor=pointer]:
+        - /url: http://todomvc.com/

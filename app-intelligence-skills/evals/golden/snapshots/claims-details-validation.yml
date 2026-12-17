@@ -1,0 +1,37 @@
+- generic [ref=e1]:
+  - banner [ref=e2]:
+    - heading "Claims Portal" [level=1] [ref=e3]
+    - navigation "Main" [ref=e4]:
+      - link "Claims" [ref=e5] [cursor=pointer]:
+        - /url: /app/index.html#/claims
+      - link "New Claim" [ref=e6] [cursor=pointer]:
+        - /url: /app/index.html#/claim/new
+  - main [ref=e7]:
+    - heading "Claim Details" [level=2] [ref=e47]
+    - tablist "Claim sections" [ref=e48]:
+      - tab "Details" [selected] [ref=e49]
+      - tab "Documents" [ref=e50]
+    - generic [ref=e51]:
+      - form "Claim details" [ref=e52]:
+        - generic [ref=e53]: Claimant name
+        - textbox "Claimant name" [ref=e54]
+        - generic [ref=e55]: Claim amount
+        - textbox "Claim amount" [ref=e56]
+        - generic [ref=e57]: Claim type
+        - combobox "Claim type" [ref=e58]:
+          - option "Select" [selected]
+          - option "Auto"
+          - option "Home"
+          - option "Health"
+        - generic [ref=e59]: Description
+        - textbox "Description" [ref=e60]
+        - alert [ref=e61]:
+          - generic [ref=e62]: Claimant name is required
+          - generic [ref=e63]: Claim amount must be a number
+          - generic [ref=e64]: Claim type is required
+        - paragraph [ref=e65]:
+          - button "Save Draft" [ref=e66]
+          - button "Submit Claim" [active] [ref=e67]
+          - link "Cancel" [ref=e68] [cursor=pointer]:
+            - /url: /app/index.html#/claims
+      - status

@@ -1,0 +1,56 @@
+{
+ "element_identity_precision": {
+  "min": 0.99
+ },
+ "element_identity_recall": {
+  "min": 0.99
+ },
+ "duplicate_identity_rate": {
+  "max": 0
+ },
+ "snapshot_ref_leaks": {
+  "max": 0
+ },
+ "elements_without_selector": {
+  "max": 0
+ },
+ "change_detection_accuracy": {
+  "min": 0.95
+ },
+ "proposal_precision": {
+  "min": 0.95
+ },
+ "proposal_recall": {
+  "min": 0.9
+ },
+ "ambiguity_refusal_accuracy": {
+  "min": 1.0
+ },
+ "duplicate_consolidation_accuracy": {
+  "min": 1.0
+ },
+ "locator_drift_detection": {
+  "min": 1.0
+ },
+ "retrieval_hit_rate_top3": {
+  "min": 0.85
+ },
+ "recovery_success_rate": {
+  "min": 0.9
+ },
+ "wrong_guess_rate": {
+  "max": 0
+ },
+ "assertion_accuracy": {
+  "min": 1.0
+ },
+ "autonomous_completion_rate": {
+  "min": 1.0
+ },
+ "locator_execution_success_rate": {
+  "min": 0.85
+ },
+ "snapshot_fallback_frequency": {
+  "max": 0.2
+ }
+}

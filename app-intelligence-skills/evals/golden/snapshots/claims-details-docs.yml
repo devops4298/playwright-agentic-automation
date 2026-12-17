@@ -1,0 +1,14 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - heading "Claims Portal" [level=1] [ref=e3]
+    - navigation "Main" [ref=e4]:
+      - link "Claims" [ref=e5] [cursor=pointer]:
+        - /url: /app/index.html#/claims
+      - link "New Claim" [ref=e6] [cursor=pointer]:
+        - /url: /app/index.html#/claim/new
+  - main [ref=e7]:
+    - heading "Claim Details" [level=2] [ref=e41]
+    - tablist "Claim sections" [ref=e42]:
+      - tab "Details" [ref=e43]
+      - tab "Documents" [selected] [ref=e44]
+    - paragraph [ref=e46]: No documents attached.

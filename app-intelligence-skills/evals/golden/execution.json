@@ -1,0 +1,389 @@
+{
+ "report_kb": {
+  "app": "t",
+  "page": "claim-details",
+  "state": "claim-details-default",
+  "prefix": "claim",
+  "overrides": {
+   "button|Submit Claim": "claim.submit-button",
+   "combobox|Claim type": "claim.type-select",
+   "link|New Claim": "claim.new-claim-link",
+   "textbox|Claim amount": "claim.amount-input"
+  },
+  "snapshot": "snapshots/claims-details.yml"
+ },
+ "retrieval": [
+  {
+   "app": "claims-portal",
+   "page": "claim-details",
+   "state": "claim-details-default",
+   "prefix": "claim",
+   "overrides": {
+    "button|Submit Claim": "claim.submit-button",
+    "combobox|Claim type": "claim.type-select",
+    "link|New Claim": "claim.new-claim-link",
+    "textbox|Claim amount": "claim.amount-input"
+   },
+   "snapshot": "snapshots/claims-details.yml",
+   "queries": [
+    {
+     "query": "claimant name field",
+     "expect": "claim.claimant-name-input"
+    },
+    {
+     "query": "claim amount",
+     "expect": "claim.amount-input"
+    },
+    {
+     "query": "submit the claim",
+     "expect": "claim.submit-button"
+    },
+    {
+     "query": "claim type dropdown",
+     "expect": "claim.type-select"
+    },
+    {
+     "query": "save as draft",
+     "expect": "claim.save-draft-button"
+    },
+    {
+     "query": "documents tab",
+     "expect": "claim.documents-tab"
+    },
+    {
+     "query": "cancel",
+     "expect": "claim.cancel-link"
+    }
+   ]
+  },
+  {
+   "app": "todomvc",
+   "page": "todo-list",
+   "state": "todo-list-populated",
+   "prefix": "todo",
+   "snapshot": "snapshots/todomvc-two-items.yml",
+   "queries": [
+    {
+     "query": "new todo input",
+     "expect": "todo.what-needs-to-be-done-input"
+    },
+    {
+     "query": "active filter",
+     "expect": "todo.active-link"
+    },
+    {
+     "query": "completed todos link",
+     "expect": "todo.completed-link"
+    }
+   ]
+  }
+ ],
+ "recovery": [
+  {
+   "id": "rename-name-field",
+   "app": "claims-portal",
+   "page": "claim-details",
+   "state": "claim-details-default",
+   "prefix": "claim",
+   "overrides": {
+    "button|Submit Claim": "claim.submit-button",
+    "combobox|Claim type": "claim.type-select",
+    "link|New Claim": "claim.new-claim-link",
+    "textbox|Claim amount": "claim.amount-input"
+   },
+   "snapshot": "snapshots/claims-details.yml",
+   "element": "claim.claimant-name-input",
+   "edits": [
+    [
+     "replace",
+     "textbox \"Claimant name\"",
+     "textbox \"Claimant full name\""
+    ]
+   ],
+   "expect_verdict": "unique",
+   "expect_name": "Claimant full name"
+  },
+  {
+   "id": "rename-submit-with-new-button",
+   "app": "claims-portal",
+   "page": "claim-details",
+   "state": "claim-details-default",
+   "prefix": "claim",
+   "overrides": {
+    "button|Submit Claim": "claim.submit-button",
+    "combobox|Claim type": "claim.type-select",
+    "link|New Claim": "claim.new-claim-link",
+    "textbox|Claim amount": "claim.amount-input"
+   },
+   "snapshot": "snapshots/claims-details.yml",
+   "element": "claim.submit-button",
+   "edits": [
+    [
+     "replace",
+     "button \"Submit Claim\"",
+     "button \"Send Claim\""
+    ],
+    [
+     "insert_after",
+     "button \"Save Draft\"",
+     "- button \"Attach Document\" [ref=e99]"
+    ]
+   ],
+   "expect_verdict": "unique",
+   "expect_name": "Send Claim"
+  },
+  {
+   "id": "rename-select",
+   "app": "claims-portal",
+   "page": "claim-details",
+   "state": "claim-details-default",
+   "prefix": "claim",
+   "overrides": {
+    "button|Submit Claim": "claim.submit-button",
+    "combobox|Claim type": "claim.type-select",
+    "link|New Claim": "claim.new-claim-link",
+    "textbox|Claim amount": "claim.amount-input"
+   },
+   "snapshot": "snapshots/claims-details.yml",
+   "element": "claim.type-select",
+   "edits": [
+    [
+     "replace",
+     "combobox \"Claim type\"",
+     "combobox \"Type of claim\""
+    ]
+   ],
+   "expect_verdict": "unique",
+   "expect_name": "Type of claim"
+  },
+  {
+   "id": "ambiguous-two-equally-plausible-refused",
+   "app": "claims-portal",
+   "page": "claim-details",
+   "state": "claim-details-default",
+   "prefix": "claim",
+   "overrides": {
+    "button|Submit Claim": "claim.submit-button",
+    "combobox|Claim type": "claim.type-select",
+    "link|New Claim": "claim.new-claim-link",
+    "textbox|Claim amount": "claim.amount-input"
+   },
+   "snapshot": "snapshots/claims-details.yml",
+   "element": "claim.claimant-name-input",
+   "edits": [
+    [
+     "replace",
+     "textbox \"Claimant name\"",
+     "textbox \"Claimant name (primary)\""
+    ],
+    [
+     "insert_after",
+     "textbox \"Claim amount\"",
+     "- textbox \"Claimant name (secondary)\" [ref=e98]"
+    ]
+   ],
+   "expect_verdict": "ambiguous"
+  },
+  {
+   "id": "element-gone-refused",
+   "app": "claims-portal",
+   "page": "claim-details",
+   "state": "claim-details-default",
+   "prefix": "claim",
+   "overrides": {
+    "button|Submit Claim": "claim.submit-button",
+    "combobox|Claim type": "claim.type-select",
+    "link|New Claim": "claim.new-claim-link",
+    "textbox|Claim amount": "claim.amount-input"
+   },
+   "snapshot": "snapshots/claims-details.yml",
+   "element": "claim.claimant-name-input",
+   "edits": [
+    [
+     "replace",
+     "textbox \"Claimant name\"",
+     "button \"Totally Different\""
+    ]
+   ],
+   "expect_verdict": "not-found"
+  }
+ ],
+ "reports": [
+  {
+   "id": "action+assertion-pass",
+   "results": [
+    {
+     "step": 1,
+     "kind": "action-result",
+     "outcome": "success",
+     "element": "claim.submit-button",
+     "expects": true
+    },
+    {
+     "step": 1,
+     "kind": "assertion-result",
+     "outcome": "success"
+    }
+   ],
+   "expect": "passed"
+  },
+  {
+   "id": "expected-but-unverified",
+   "results": [
+    {
+     "step": 1,
+     "kind": "action-result",
+     "outcome": "success",
+     "element": "claim.submit-button",
+     "expects": true
+    }
+   ],
+   "expect": "incomplete"
+  },
+  {
+   "id": "clicks-only-is-not-a-pass",
+   "results": [
+    {
+     "step": 1,
+     "kind": "action-result",
+     "outcome": "success",
+     "element": "claim.submit-button"
+    },
+    {
+     "step": 2,
+     "kind": "action-result",
+     "outcome": "success",
+     "element": "claim.submit-button"
+    }
+   ],
+   "expect": "incomplete"
+  },
+  {
+   "id": "assertion-failed",
+   "results": [
+    {
+     "step": 1,
+     "kind": "action-result",
+     "outcome": "success",
+     "element": "claim.submit-button",
+     "expects": true
+    },
+    {
+     "step": 1,
+     "kind": "assertion-result",
+     "outcome": "failure"
+    }
+   ],
+   "expect": "failed"
+  },
+  {
+   "id": "not-found-unrecovered",
+   "results": [
+    {
+     "step": 1,
+     "kind": "action-result",
+     "outcome": "not-found",
+     "element": "claim.submit-button"
+    }
+   ],
+   "expect": "blocked"
+  },
+  {
+   "id": "ambiguous-unrecovered",
+   "results": [
+    {
+     "step": 1,
+     "kind": "action-result",
+     "outcome": "ambiguous",
+     "element": "claim.submit-button"
+    }
+   ],
+   "expect": "blocked"
+  },
+  {
+   "id": "execution-failure",
+   "results": [
+    {
+     "step": 1,
+     "kind": "action-result",
+     "outcome": "failure",
+     "element": "claim.submit-button"
+    }
+   ],
+   "expect": "failed"
+  },
+  {
+   "id": "two-steps-pass",
+   "results": [
+    {
+     "step": 1,
+     "kind": "action-result",
+     "outcome": "success",
+     "element": "claim.submit-button"
+    },
+    {
+     "step": 2,
+     "kind": "action-result",
+     "outcome": "success",
+     "element": "claim.submit-button",
+     "expects": true
+    },
+    {
+     "step": 2,
+     "kind": "assertion-result",
+     "outcome": "success"
+    }
+   ],
+   "expect": "passed"
+  },
+  {
+   "id": "recovered-then-pass",
+   "results": [
+    {
+     "step": 1,
+     "kind": "action-result",
+     "outcome": "not-found",
+     "element": "claim.submit-button"
+    },
+    {
+     "step": 1,
+     "kind": "action-result",
+     "outcome": "success",
+     "element": "claim.submit-button",
+     "snapshot": true,
+     "expects": true
+    },
+    {
+     "step": 1,
+     "kind": "assertion-result",
+     "outcome": "success"
+    }
+   ],
+   "expect": "passed"
+  },
+  {
+   "id": "early-failure-beats-late-assertion",
+   "results": [
+    {
+     "step": 1,
+     "kind": "action-result",
+     "outcome": "failure",
+     "element": "claim.submit-button"
+    },
+    {
+     "step": 2,
+     "kind": "action-result",
+     "outcome": "success",
+     "element": "claim.submit-button",
+     "expects": true
+    },
+    {
+     "step": 2,
+     "kind": "assertion-result",
+     "outcome": "success"
+    }
+   ],
+   "expect": "failed"
+  }
+ ]
+}
